@@ -171,8 +171,7 @@ F. TAB `Hiburan` — baris pertama berisi header (pembacaan berdasarkan nama hea
 5) Musik latar dan SFX adalah dua sistem berbeda. Musik memakai Config.lagu_url
    atau piano sintetis fallback; SFX portal/klik dibuat dengan Web Audio API.
 6) Audio browser biasanya baru bisa berjalan setelah interaksi pengguna.
-7) Pertahankan dukungan mobile, safe-area iOS, dan @media (prefers-reduced-motion).
-   Jangan menghapus fallback reduced-motion demi animasi visual.
+7) Semua perangkat menggunakan layout desktop melalui viewport tetap 1024px. Pertahankan dukungan sentuhan, safe-area iOS/Android, dan @media (prefers-reduced-motion). Jangan mengembalikan width=device-width kecuali layout responsif memang ingin diaktifkan lagi.
 8) Setelah mengedit JavaScript, jalankan node --check pada isi script. Setelah
    mengedit CSS, validasi parsing CSS dan cek tidak ada kurung kurawal tertinggal.
 9) Jangan mengubah Spreadsheet ID, nama tab, urutan kolom tetap, kontrak API,
@@ -198,7 +197,8 @@ F. TAB `Hiburan` — baris pertama berisi header (pembacaan berdasarkan nama hea
 -->
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Layout desktop tetap untuk iPhone, iPad, dan Android. Browser mobile akan mengecilkan skala awal agar viewport 1024px muat di layar; pengguna tetap dapat zoom. -->
+  <meta name="viewport" content="width=1024, viewport-fit=cover" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -219,7 +219,7 @@ F. TAB `Hiburan` — baris pertama berisi header (pembacaan berdasarkan nama hea
       06. .chapter-page                = 10 halaman, satu halaman aktif per waktu.
       07. Dimensional typography       = teks timbul/ekstrusi 3D.
       08. .chapter-lightning           = petir ungu-biru dan kilatan latar.
-      09. @media mobile                = penyesuaian layar kecil.
+      09. @media mobile                = layout layar kecil; tidak aktif pada viewport tetap 1024px.
       10. prefers-reduced-motion       = fallback untuk pengguna yang membatasi animasi.
       Perubahan efek utama dikumpulkan dalam blok berkomentar agar mudah disetel.
     */
@@ -1495,7 +1495,7 @@ F. TAB `Hiburan` — baris pertama berisi header (pembacaan berdasarkan nama hea
     }
 
 
-    @media (max-width: 900px), (hover: none) and (pointer: coarse) {
+    @media (max-width: 900px) {
       body { background-attachment: scroll !important; }
       .chapter-lightning .storm-glow path,
       .chapter-lightning .storm-core path,
