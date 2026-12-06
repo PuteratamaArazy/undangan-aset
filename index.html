@@ -1441,6 +1441,69 @@ F. TAB `Hiburan` — baris pertama berisi header (pembacaan berdasarkan nama hea
     .chapter-side-btn:disabled { opacity: .24; cursor: default; }
     .chapter-side-prev { left: max(10px, env(safe-area-inset-left)); }
     .chapter-side-next { right: max(10px, env(safe-area-inset-right)); }
+
+    /* Petunjuk navigasi hanya tampil saat halaman pertama aktif. */
+    .chapter-navigation-guide {
+      position: absolute;
+      z-index: 8;
+      top: max(18px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(570px, calc(100% - 150px));
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      padding: 10px 18px;
+      border: 1px solid rgba(255,  seventy, 82, .72);
+      border: 1px solid rgba(255, 78, 88, .72);
+      border-radius: 14px;
+      color: #eef5ff;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(10, 18, 42, .94), rgba(25, 22, 55, .92));
+      box-shadow: 0 10px 30px rgba(0,0,0,.32), 0 0 22px rgba(255,55,70,.16), inset 0 0 18px rgba(255,255,255,.035);
+      pointer-events: none;
+    }
+    .chapter-guide-arrow {
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 2px solid #ff4656;
+      border-radius: 50%;
+      color: #ff6471;
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1;
+      text-shadow: 0 0 12px rgba(255,65,82,.55);
+      box-shadow: 0 0 0 4px rgba(255,55,70,.12), 0 0 18px rgba(255,55,70,.25);
+    }
+    .chapter-guide-copy { display: grid; gap: 3px; min-width: 0; }
+    .chapter-guide-title {
+      color: #ff8791;
+      font-size: .62rem;
+      font-weight: 800;
+      letter-spacing: .19em;
+    }
+    .chapter-guide-text {
+      color: #e6efff;
+      font-size: .82rem;
+      line-height: 1.4;
+      letter-spacing: .015em;
+    }
+    .chapter-page-1.active ~ .chapter-side-btn {
+      border: 2px solid #ff4656;
+      box-shadow: 0 0 0 6px rgba(255,55,70,.2), 0 8px 26px rgba(0,0,0,.38), 0 0 24px rgba(255,55,70,.34);
+      animation: chapterGuideRing 1.7s ease-in-out infinite;
+    }
+    .chapter-page-1.active ~ .chapter-side-prev { opacity: .72; }
+    .chapter-page-1.active ~ .chapter-side-next { opacity: 1; }
+    @keyframes chapterGuideRing {
+      0%, 100% { box-shadow: 0 0 0 5px rgba(255,55,70,.16), 0 8px 26px rgba(0,0,0,.38), 0 0 18px rgba(255,55,70,.25); }
+      50% { box-shadow: 0 0 0 9px rgba(255,55,70,.27), 0 8px 26px rgba(0,0,0,.38), 0 0 30px rgba(255,55,70,.48); }
+    }
     .chapter-side-btn:focus-visible, .chapter-nav button:focus-visible, .lightbox button:focus-visible { outline: 2px solid #8de5ff; outline-offset: 3px; }
     .chapter-nav { position: fixed; z-index: 900; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(460px, calc(100% - 24px)); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border: 1px solid rgba(119,197,255,.28); border-radius: 16px; background: rgba(5,11,26,.82); color: #e8f6ff; box-shadow: 0 12px 45px rgba(0,0,0,.38), inset 0 0 22px rgba(64,144,255,.08); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
     .chapter-nav button { min-width: 44px; min-height: 44px; border: 1px solid rgba(125,202,255,.3); border-radius: 10px; color: #e8f6ff; background: rgba(28,58,103,.42); cursor: pointer; padding: 8px 13px; }
@@ -3018,6 +3081,14 @@ F. TAB `Hiburan` — baris pertama berisi header (pembacaan berdasarkan nama hea
           const node = invitation.querySelector(selector);
           if (node) page.appendChild(node);
         });
+        if (index === 0) {
+          const guide = document.createElement('div');
+          guide.className = 'chapter-navigation-guide';
+          guide.setAttribute('role', 'note');
+          guide.setAttribute('aria-label', 'Petunjuk navigasi halaman');
+          guide.innerHTML = '<span class="chapter-guide-arrow" aria-hidden="true">←</span><span class="chapter-guide-copy"><strong class="chapter-guide-title">PETUNJUK NAVIGASI</strong><span class="chapter-guide-text">Klik panah di sisi kiri atau kanan layar untuk berpindah halaman</span></span><span class="chapter-guide-arrow" aria-hidden="true">→</span>';
+          page.appendChild(guide);
+        }
         invitation.appendChild(page);
         chapterPages.push({ element: page, title: group.title });
       });
